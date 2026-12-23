@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>SaaS Twelve-Factor App Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; background: #f4f6f8; }
+    .card { background: #fff; padding: 1.5rem; border-radius: 8px; max-width: 500px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="title">Memuat...</h2>
+    <p><strong>Environment:</strong> <span id="env">-</span></p>
+    <p><strong>Status:</strong> <span id="status">-</span></p>
+    <p><strong>Prinsip diterapkan:</strong> <span id="principles">-</span></p>
+  </div>
+
+  <script>
+    fetch('/api/info')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('title').textContent = data.appName;
+        document.getElementById('env').textContent = data.environment;
+        document.getElementById('status').textContent = data.status;
+        document.getElementById('principles').textContent = data.principles.join(', ');
+      });
+  </script>
+</body>
+</html>
